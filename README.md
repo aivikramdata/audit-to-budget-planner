@@ -6,7 +6,7 @@ A browser app that builds next year's budget from three years of audited financi
 
 Capstone project by AiVi.
 
-### ▶ [Open the app](https://aivikramdata.github.io/audit-to-budget-planner/AiVi-Audit-to-Budget.html)
+### ▶ [Open the app](https://aivikramdata.github.io/audit-to-budget-planner/)
 Runs in your browser, with nothing to install.
 
 ## Try it
@@ -29,6 +29,7 @@ The app cannot read PDFs. We recommend not uploading audited financial statement
 | Path | What it is |
 |---|---|
 | `AiVi-Audit-to-Budget.html` | The app: one self-contained file, with the samples, template and narrated tour built in. |
+| `index.html` | Opens the app, so the short link above works. |
 | `Sample files/` | Four sample statement files for AiVi Trading Co., a fictional company (FY2023 to FY2025 audited, FY2026 estimate), and the blank template. |
 | `Example outputs/` | The Excel budget and PDF report produced from the samples. |
 | `python/` | The calculation engine and Excel reader/writer in Python, with tests. The HTML app uses the same calculations. |
