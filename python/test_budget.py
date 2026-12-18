@@ -19,9 +19,11 @@ near = lambda a, b, e=1e-6: abs(a - b) < e
 S = E.new_state(True)
 R = E.run(S)
 ok("sample balance sheets balance", all(y["chk"] == 0 for y in R["years"][:4]))
-g = ((20650 / 18400 - 1) + (23900 / 20650 - 1)) / 2
-ok("revenue by hand", near(R["bud"]["rev"], 27000 * (1 + g)), f"{R['bud']['rev']:.1f}")
-ok("cost of goods sold by hand", near(R["bud"]["cogs"], R["bud"]["rev"] * 15296 / 23900))
+# revenue growth: weighted to recent years (estimate year included), capped at +/-5%
+g = ((20650 / 18400 - 1) * 2 + (23900 / 20650 - 1) * 3 + (27000 / 23900 - 1) * 4) / 9
+ok("revenue by hand", near(R["bud"]["rev"], 27000 * (1 + max(-E.CAP, min(E.CAP, g)))), f"{R['bud']['rev']:.1f}")
+# cost of goods sold: average % of revenue over the audited and estimate years
+ok("cost of goods sold by hand", near(R["bud"]["cogs"], R["bud"]["rev"] * (11408 / 18400 + 13010 / 20650 + 15296 / 23900 + 17415 / 27000) / 4))
 ok("employee costs by hand", near(R["bud"]["emp"], 3810 * (1 + ((3050 / 2760 - 1) + (3420 / 3050 - 1)) / 2)))
 ok("one-offs not repeated", R["bud"]["gain"] == R["bud"]["restr"] == 0)
 

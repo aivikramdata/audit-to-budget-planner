@@ -46,7 +46,8 @@ DRIVERS = [
     ("ocl", "Other current liabilities, % of revenue", "pct")]
 DKEYS = [d[0] for d in DRIVERS if len(d) > 1]
 UNIT = {d[0]: d[2] for d in DRIVERS if len(d) > 1}
-BASES = [("avg", "Average"), ("weighted", "Weighted to recent"), ("latest", "Latest audited year"), ("est", "Estimate year"), ("manual", "Set manually")]
+CAP, TOL = 0.05, 0.10                       # growth cap and reliability tolerance, set from back-tests on listed companies
+BASES = [("avg", "Average"), ("weighted", "Weighted to recent"), ("cap", "Weighted, capped at ±5%"),("latest", "Latest audited year"), ("est", "Estimate year"), ("manual", "Set manually")]
 SCEN = [("cons", "Conservative"), ("base", "Base"), ("str", "Stretch")]
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 ZERO = dict(g=0.0, cogs=0.0, opex=0.0, dso=0.0)
@@ -54,8 +55,7 @@ ZERO = dict(g=0.0, cogs=0.0, opex=0.0, dso=0.0)
 
 def new_state(sample=False):
     a = {k: dict(basis="avg", man=0.0, note="") for k in DKEYS}
-    for k in ("cogs", "fin", "dso", "dio", "dpo"):
-        a[k]["basis"] = "latest"
+    a["fin"]["basis"], a["g"]["basis"] = "latest", "cap"
     for k in ("oi", "debt"):
         a[k]["basis"] = "manual"
     for k in COSTS:
@@ -148,12 +148,18 @@ def driver(s, k, n=3):
         if v is not None:
             return v
     h = [(v, i + 1) for i in range(n) if (v := hist(s, k, i)) is not None]
+    # ratios include the estimate year, the most recent evidence; cost growth rates use audited years only (back-tested)
+    if n == 3 and s["est"] and a["basis"] != "latest" and not (k in COSTS and a.get("mode") == "growth") and (v := hist(s, k, 3)) is not None:
+        h.append((v, 4))
     if not h:
         return 0.0
     if a["basis"] in ("latest", "est"):
         return h[-1][0]
+    w = sum(v * x for v, x in h) / sum(x for _, x in h)
     if a["basis"] == "weighted":
-        return sum(v * w for v, w in h) / sum(w for _, w in h)
+        return w
+    if a["basis"] == "cap":
+        return max(-CAP, min(CAP, w))
     return sum(v for v, _ in h) / len(h)
 
 
@@ -363,7 +369,8 @@ def unit(v, u):
 
 def basis_text(s, k):
     b = s["drv"][k]["basis"]
-    return {"avg": "Average of audited years", "weighted": "Audited years, weighted to recent", "latest": f"FY{s['last']} audited level",
+    return {"avg": "Average of audited and estimate years" if s["est"] else "Average of audited years",
+            "weighted": "Weighted to recent years", "cap": "Weighted to recent years, capped at ±5%", "latest": f"FY{s['last']} audited level",
             "est": f"FY{s['last'] + 1} estimate level" if s["est"] else f"FY{s['last']} audited level", "manual": "Set by management"}[b]
 
 
