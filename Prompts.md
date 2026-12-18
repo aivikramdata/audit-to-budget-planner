@@ -36,6 +36,25 @@ The requests given to Claude, in order, while building this project. Small repli
 24. Add a coloured box for Download blank excel template, so user can spot it easily
 25. remove the logos from excel and pdf's, please
 26. Put all the files, resources, py file and prompt in a new folder: 0. CAPSTONE NEW PROJECT(Final)
+27. Add python file in pdf, for the final prompt
+28. prepare the copy of folder to upload in github, copy only what is required to be published, no need to give copies of my logo, folder name - 0. CAPSTONE NEW PROJECT(GIT)
+29. can i give a short name to it - AiVi- Audit to Budget
+30. can you help me upload this on my github
+31. publishing app on git is better or netlify? (answer: GitHub Pages, with a short link through index.html)
+
+## 4. Testing on real companies
+32. i want to test this on a small real company who's data is publicly available in india, where there is no problem of any IT act or copyright, test on year 2021, 2022, 2023, 2024 and arrive at 2025 numbers and then compare the test results with actual 2025 results. i want to find the budgeted error using this app
+33. no decimals. round it off
+34. make crores into thousands
+35. lets try one more company (Vinyl Chemicals, then Mayur Uniquoters)
+36. if covid period is problem, lets test the three companies in a steady economy period prior to covid
+37. our focus is automation, and budgeting
+38. error estimate to be in limit of 10% only
+39. I agree with this: make it a check inside the app rather than a promise. Make the proposed method the app's default; add a ±10% tolerance to the Reliability test, marking each line within or outside; when a line fails, have the app say so plainly.
+40. Add the tab for Tested 3 companies in the app and the error comparison
+41. 2 videos on how testing was done and disclaimer of app functionality with real world unpredictable scenarios
+42. yes, i trust you on the wordings, be professional and carry no responsibility, this is part of my learning only.
+43. update and publish on git
 
 ## Tour narration script (spoken by Ava)
 The script the 2-minute tour uses. The same text is stored in `app/assets/tour/script.json`, with the on-screen caption first and the spoken words second.
@@ -59,3 +78,25 @@ The script the 2-minute tour uses. The same text is stored in `app/assets/tour/s
 17. And the IFRS and U.S. GAAP page explains what's different between the two layouts.
 18. Finally, download the Excel budget, with live formulas, or print the PDF report.
 19. And that's it! Now, try it yourself, with the sample files.
+
+## Video narration scripts (spoken by Ava)
+The two videos on the *Tested on 3 companies* page. The same text is stored in `app/assets/tour/videos.json`.
+
+### How the testing was done
+1. This page shows how the app's budget method was tested on real companies.
+2. We took the published accounts of three listed Indian companies: Kokuyo Camlin, Vinyl Chemicals and Mayur Uniquoters. The figures are public.
+3. For each company, the app was given three audited years and the next year as an estimate, exactly as you would use it.
+4. It then built the budget for the following year. We did this twice: before COVID, budgeting 2019, and after, budgeting 2025.
+5. Each budget was compared with what the company actually reported. A tick means the line is within ten percent of actual.
+6. Here are the budgets against the actual figures, in thousands of rupees.
+7. An automated script did the mapping, the input files and the comparison, so any company can be added the same way.
+8. Testing changed the method. Revenue growth is now capped at five percent, and cost ratios include the estimate year. Lines within ten percent rose from eight to fifteen out of thirty.
+9. The same check runs on your own figures in the Reliability test, marking each line as within or outside ten percent.
+
+### What the app cannot predict
+1. A budget built from past accounts assumes the future looks like the past. Real life often does not.
+2. A pandemic, a sudden swing in commodity prices, a new tax, losing a major customer or a new competitor cannot be seen in historical figures.
+3. In our tests, the largest errors came from exactly these: the COVID rebound, and commodity prices for a chemicals trader.
+4. Profit is the most sensitive line. When margins are thin, a small miss on sales or costs becomes a large miss on profit.
+5. So treat the budget as a starting point. Review every line marked with a cross, test the downside with scenarios, and apply your own judgement.
+6. This app is an educational planning aid, created as part of a personal learning project. It is not financial, investment or audit advice, and no responsibility is accepted for decisions made using it.
