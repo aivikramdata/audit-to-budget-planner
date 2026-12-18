@@ -6,8 +6,11 @@ A browser app that builds next year's budget from three years of audited financi
 
 Capstone project by AiVi.
 
+### ▶ [Open the app](https://aivikramdata.github.io/audit-to-budget-planner/AiVi-Audit-to-Budget.html)
+Runs in your browser, with nothing to install.
+
 ## Try it
-1. Download `AiVi-Audit-to-Budget.html` and open it in any modern browser. It works offline and needs nothing installed.
+1. Open the app online at the link above, or download `AiVi-Audit-to-Budget.html` and double-click it. It works offline and needs nothing installed.
 2. Click **▶ Watch how it works (2 min)** for a narrated tour, with sound on.
 3. Or try it yourself: download the four sample files, upload them, and click **Prepare FY2027 budget**.
 
