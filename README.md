@@ -6,8 +6,14 @@ A browser app that builds next year's budget from three years of audited financi
 
 Capstone project by AiVi.
 
+**Submitted by:** Vikram Joshi · Membership No. 222179 · AICA Level 2 · Batch 130, Kuwait
+
 ### ▶ [Open the app](https://aivikramdata.github.io/audit-to-budget-planner/)
 Runs in your browser, with nothing to install.
+
+## Capstone presentation and video
+- **Presentation:** [docs/Capstone_Presentation.pptx](docs/Capstone_Presentation.pptx) (12 slides), also as [PDF](docs/Capstone_Presentation.pdf)
+- **Video walkthrough (6 min):** [Watch on Google Drive](https://drive.google.com/file/d/1b4J49_nAn980YRaFsYZLp1nep7oPdX5a/view?usp=drive_link)
 
 ## Try it
 1. Open the app online at the link above, or download `AiVi-Audit-to-Budget.html` and double-click it. It works offline and needs nothing installed.
@@ -51,6 +57,7 @@ python backtest.py raw_pre_covid.json
 | `Example outputs/` | The Excel budget and PDF report produced from the samples. |
 | `Backtest/` | The automated back-test: scripts, raw public figures for the three companies, and the two result workbooks. |
 | `python/` | The calculation engine and Excel reader/writer in Python, with tests. The HTML app uses the same calculations. |
+| `docs/` | The capstone presentation, as PowerPoint and PDF. |
 | `Prompts.md` | The prompts used to build the project, and the tour narration script. |
 
 ## Running the Python tests
